@@ -1,6 +1,6 @@
 # k-binaryfmt-coff
 
-K1164 · 通用对象文件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1164 · 通用对象文件 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 通用 COFF 对象文件解析器，核对目标架构码、节表数目与符号表偏移，杜绝越过文件末尾。
 
@@ -11,7 +11,7 @@ K1164 · 通用对象文件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import binaryfmt_coff;`：
 
 ```sh
-k add kense-labs/k-binaryfmt-coff --version "^0.1.0"
+k add kense-labs/k-binaryfmt-coff --version "^0.1.1"
 k lock
 k audit
 ```

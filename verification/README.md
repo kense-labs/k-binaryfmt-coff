@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `5ce53eac0f9162ddda0976aea8e07509ed84722d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `0ba872d59f7114bb06f0e505f7a5f31c168e82dc`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为通用 COFF 对象文件解析器，核对目标架构码、节表数目与符号表偏移，杜绝越过文件末尾。
 - [独立判据及枚举](model.k) 生成 18 个观察值，期望为真的有 6 个，为假的有 12 个。
 - 输入边界为架构码、节数与符号表偏移边界共 36 组 COFF 对象解析。
-- 契约文件 SHA-256 为 `436ef3ebee37265af1b22d8cbd4caf957c338805ec4d10aed713a84994e31058`。
+- 契约文件 SHA-256 为 `75317f514fb65e43151bd843ea668a1fe8a5f36624e54c3b8c8a67fc5a77c975`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if sym_off > 0 && !core::fits(b.len, sym_off, nsyms * 4) {` 改为 `    if false {` 后，第 14 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if sym_off > 0 && !binaryfmt_coff_core::fits(b.len, sym_off, nsyms * 4) {` 改为 `    if false {` 后，第 14 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
