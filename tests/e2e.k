@@ -10,5 +10,14 @@ fn main() {
     let br = binaryfmt_coff::read_objects(bad[..]);
     assert(!br.ok && br.rc == 2);
     assert(binaryfmt_coff::coff_diagnostic(br.rc) == "COFF section or symbol table out of file bounds");
+    let short_c: u8[4] = [0, 0, 0, 0];
+    let e1a = binaryfmt_coff::read_objects(short_c[..]);
+    assert(!e1a.ok && e1a.rc == 1);
+    let bad_m: u8[8] = [1, 0, 0, 0, 0, 0, 0, 0];
+    let e1b = binaryfmt_coff::read_objects(bad_m[..]);
+    assert(!e1b.ok && e1b.rc == 1);
+    let oob_sec: u8[8] = [100, 134, 5, 0, 0, 0, 0, 0];
+    let e2 = binaryfmt_coff::read_objects(oob_sec[..]);
+    assert(!e2.ok && e2.rc == 2);
     print("E2E OK");
 }
