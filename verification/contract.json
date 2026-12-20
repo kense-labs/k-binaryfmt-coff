@@ -1,0 +1,8 @@
+{
+  "scope": "通用 COFF 对象文件解析器，核对目标架构码、节表数目与符号表偏移，杜绝越过文件末尾。",
+  "domain": "架构码、节数与符号表偏移边界共 36 组 COFF 对象解析。",
+  "mutant": [
+    "    if sym_off > 0 && !core::fits(b.len, sym_off, nsyms * 4) {",
+    "    if false {"
+  ]
+}
