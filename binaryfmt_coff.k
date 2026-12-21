@@ -11,14 +11,14 @@ struct CoffObject {
     symbols:  i64  = 0,
 }
 
-fn coff_diagnostic(rc: i64) -> const u8[:] {
+inline fn coff_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated COFF header or unknown machine"; }
     return "COFF section or symbol table out of file bounds";
 }
 
 // Compact COFF: [machine(u16), nsec(u16), sym_off(u16), nsyms(u16), data...]
-fn read_objects(b: const u8[:]) -> CoffObject {
+inline fn read_objects(b: const u8[:]) -> CoffObject {
     if b.len < 8 {
         return CoffObject { ok: false, rc: 1, .. };
     }
